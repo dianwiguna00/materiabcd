@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>KELAS BELAJAR | Portal Pembelajaran</title>
+<title>KELAS BELAJAR | Penilaian Seluruh Mata Pelajaran</title>
 
 <style>
 * {
@@ -521,8 +521,8 @@ footer span {
     <div class="brand">
         <div class="logo">📚</div>
         <div>
-            <h2>KELAS BELAJAR</h2>
-            <p>Belajar Matematika Jadi Menyenangkan</p>
+            <h2>SMP NEGERI 6 PEMALANG</h2>
+            <p>Belajar, Berkembang, dan Berprestasi</p>
         </div>
     </div>
 
@@ -539,35 +539,35 @@ footer span {
     <section class="intro">
 
         <div class="tag">
-            ✨ PORTAL PEMBELAJARAN INTERAKTIF
+            ✨ PORTAL PENILAIAN PEMBELAJARAN
         </div>
 
         <h1>
-            Saatnya Belajar
-            <span>Matematika!</span>
+            Saatnya Tunjukkan
+            <span>Hasil Belajarmu!</span>
         </h1>
 
         <p>
-            Jelajahi dunia matematika dengan cara yang
-            lebih seru melalui materi interaktif,
-            simulasi menarik, dan tantangan belajar
-            yang menyenangkan.
+            Ikuti penilaian dari berbagai mata pelajaran.
+            Masukkan kode yang diberikan oleh guru untuk
+            memulai kegiatan penilaian dengan mudah,
+            tertib, dan terarah.
         </p>
 
         <div class="features">
 
-            <div class="feature">🎮 Game Edukasi</div>
-            <div class="feature">🧠 Asah Kemampuan</div>
-            <div class="feature">🏆 Tantangan Belajar</div>
+            <div class="feature">📚 Seluruh Mata Pelajaran</div>
+            <div class="feature">📝 Penilaian Pembelajaran</div>
+            <div class="feature">🏆 Raih Hasil Terbaik</div>
 
         </div>
 
         <div class="illustration">
 
-            <div class="math-item">+</div>
-            <div class="math-item">÷</div>
-            <div class="math-item">π</div>
-            <div class="math-item">√</div>
+            <div class="math-item">📖</div>
+            <div class="math-item">🔬</div>
+            <div class="math-item">🌍</div>
+            <div class="math-item">🎨</div>
 
         </div>
 
@@ -579,15 +579,15 @@ footer span {
 
         <div class="card-icon">🔐</div>
 
-        <h2>SIAP UNTUK BELAJAR?</h2>
+        <h2>SIAP MENGIKUTI PENILAIAN?</h2>
 
         <p class="subtitle">
-            Masukkan kode belajar yang diberikan
-            oleh guru untuk memulai pembelajaran.
+            Masukkan kode penilaian yang diberikan
+            oleh guru untuk memulai penilaian.
         </p>
 
         <label class="input-label" for="kodeInput">
-            KODE BELAJAR
+            KODE PENILAIAN
         </label>
 
         <div class="input-wrapper">
@@ -596,7 +596,7 @@ footer span {
                 type="text"
                 id="kodeInput"
                 maxlength="8"
-                placeholder="KODE ANDA"
+                placeholder="MASUKKAN KODE"
                 autocomplete="off"
                 autocapitalize="characters"
             >
@@ -604,13 +604,13 @@ footer span {
         </div>
 
         <button id="btnMulai" onclick="cekKode()">
-            🚀 MULAI BELAJAR
+            🚀 MULAI PENILAIAN
         </button>
 
         <div class="message" id="message"></div>
 
         <p class="hint">
-            💡 Pastikan kode yang dimasukkan
+            💡 Pastikan kode penilaian yang dimasukkan
             sudah benar.
         </p>
 
@@ -619,8 +619,8 @@ footer span {
 </main>
 
 <footer>
-    © 2026 <span>KELAS BELAJAR</span>
-    | DIAN WIGUNA
+    © 2026 <span>SMP NEGERI 6 PEMALANG</span>
+    | PENILAIAN
 </footer>
 
 </div>
@@ -647,7 +647,7 @@ function cekKode() {
     }
 
     if (kode === "") {
-        tampilPesan("Silakan masukkan kode belajar terlebih dahulu.", "error");
+        tampilPesan("Silakan masukkan kode penilaian terlebih dahulu.", "error");
         kodeInput.focus();
         return;
     }
@@ -656,8 +656,8 @@ function cekKode() {
     if (tombol.disabled) return;
 
     tombol.disabled = true;
-    tombol.innerHTML = "⏳ MEMERIKSA KODE...";
-    tampilPesan("Sedang memeriksa kode belajar...", "loading");
+    tombol.innerHTML = "⏳ MEMERIKSA KODE PENILAIAN...";
+    tampilPesan("Sedang memeriksa kode penilaian...", "loading");
 
     let selesai = false;
     const script = document.createElement("script");
@@ -685,7 +685,7 @@ function cekKode() {
         );
 
         tombol.disabled = false;
-        tombol.innerHTML = "🚀 MULAI BELAJAR";
+        tombol.innerHTML = "🚀 MULAI PENILAIAN";
     }, 20000);
 
     window.kbCallback = function(data) {
@@ -712,12 +712,12 @@ function cekKode() {
             tampilPesan(
                 data && data.pesan
                     ? data.pesan
-                    : "Kode belajar tidak sesuai.",
+                    : "Kode penilaian tidak sesuai.",
                 "error"
             );
 
             tombol.disabled = false;
-            tombol.innerHTML = "🚀 MULAI BELAJAR";
+            tombol.innerHTML = "🚀 MULAI PENILAIAN";
             kodeInput.focus();
         }
     };
@@ -736,7 +736,7 @@ function cekKode() {
         );
 
         tombol.disabled = false;
-        tombol.innerHTML = "🚀 MULAI BELAJAR";
+        tombol.innerHTML = "🚀 MULAI PENILAIAN";
     };
 
     script.src =
