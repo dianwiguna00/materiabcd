@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>KELAS BELAJAR | Portal Pembelajaran</title>
+<title>KELAS BELAJAR | Penilaian Seluruh Mata Pelajaran</title>
 
 <style>
 * {
@@ -521,8 +521,8 @@ footer span {
     <div class="brand">
         <div class="logo">📚</div>
         <div>
-            <h2>KELAS BELAJAR</h2>
-            <p>Belajar Matematika Jadi Menyenangkan</p>
+            <h2>MATEMATIKA | KELAS BELAJAR</h2>
+            <p>Belajar, Berkembang, dan Berprestasi</p>
         </div>
     </div>
 
@@ -539,35 +539,35 @@ footer span {
     <section class="intro">
 
         <div class="tag">
-            ✨ PORTAL PEMBELAJARAN INTERAKTIF
+            ✨ PORTAL KELAS BELAJAR
         </div>
 
         <h1>
-            Saatnya Belajar
-            <span>Matematika!</span>
+            Saatnya Tunjukkan
+            <span>Hasil Belajarmu!</span>
         </h1>
 
         <p>
-            Jelajahi dunia matematika dengan cara yang
-            lebih seru melalui materi interaktif,
-            simulasi menarik, dan tantangan belajar
-            yang menyenangkan.
+            Ikuti pembelajaran dari berbagai materi.
+            Masukkan kode yang diberikan oleh guru untuk
+            memulai kegiatan pembelajaran dengan mudah,
+            tertib, dan terarah.
         </p>
 
         <div class="features">
 
-            <div class="feature">🎮 Game Edukasi</div>
-            <div class="feature">🧠 Asah Kemampuan</div>
-            <div class="feature">🏆 Tantangan Belajar</div>
+            <div class="feature">📚 Seluruh Materi</div>
+            <div class="feature">📝 Penilaian Pembelajaran</div>
+            <div class="feature">🏆 Raih Hasil Terbaik</div>
 
         </div>
 
         <div class="illustration">
 
-            <div class="math-item">+</div>
-            <div class="math-item">÷</div>
-            <div class="math-item">π</div>
-            <div class="math-item">√</div>
+            <div class="math-item">📖</div>
+            <div class="math-item">🔬</div>
+            <div class="math-item">🌍</div>
+            <div class="math-item">🎨</div>
 
         </div>
 
@@ -579,11 +579,11 @@ footer span {
 
         <div class="card-icon">🔐</div>
 
-        <h2>SIAP UNTUK BELAJAR?</h2>
+        <h2>SIAP MENGIKUTI PEMBELAJARAN?</h2>
 
         <p class="subtitle">
             Masukkan kode belajar yang diberikan
-            oleh guru untuk memulai pembelajaran.
+            oleh guru untuk memulai penilaian.
         </p>
 
         <label class="input-label" for="kodeInput">
@@ -596,7 +596,7 @@ footer span {
                 type="text"
                 id="kodeInput"
                 maxlength="8"
-                placeholder="KODE ANDA"
+                placeholder="MASUKKAN KODE"
                 autocomplete="off"
                 autocapitalize="characters"
             >
@@ -604,13 +604,13 @@ footer span {
         </div>
 
         <button id="btnMulai" onclick="cekKode()">
-            🚀 MULAI BELAJAR
+            🚀 MULAI belajar
         </button>
 
         <div class="message" id="message"></div>
 
         <p class="hint">
-            💡 Pastikan kode yang dimasukkan
+            💡 Pastikan kode belajar yang dimasukkan
             sudah benar.
         </p>
 
@@ -620,7 +620,7 @@ footer span {
 
 <footer>
     © 2026 <span>KELAS BELAJAR</span>
-    | Media Pembelajaran Interaktif Matematika SMP
+    | MANDIRI
 </footer>
 
 </div>
@@ -632,63 +632,69 @@ footer span {
 const API_URL =
 "https://script.google.com/macros/s/AKfycbz05boGvaQCPreibUbZpBKZ0WfsxYDDQWIJG9lFoi-hgF1clcctWLQogDyVEMRsDXUmLA/exec";
 
+
 /* CEK KODE */
 
-async function cekKode() {
+function cekKode() {
 
-    const kodeInput =
-        document.getElementById("kodeInput");
+    const kodeInput = document.getElementById("kodeInput");
+    const tombol = document.getElementById("btnMulai");
+    const kode = kodeInput.value.trim().toUpperCase();
 
-    const kode =
-        kodeInput.value.trim().toUpperCase();
-
-    const tombol =
-        document.getElementById("btnMulai");
-
-    if(!navigator.onLine) {
-
-        tampilPesan(
-            "Tidak ada koneksi internet.",
-            "error"
-        );
-
+    if (!navigator.onLine) {
+        tampilPesan("Tidak ada koneksi internet.", "error");
         return;
     }
 
-    if(kode === "") {
-
-        tampilPesan(
-            "Silakan masukkan kode belajar terlebih dahulu.",
-            "error"
-        );
-
+    if (kode === "") {
+        tampilPesan("Silakan masukkan kode penilaian terlebih dahulu.", "error");
         kodeInput.focus();
-
         return;
     }
+
+    // Cegah permintaan ganda
+    if (tombol.disabled) return;
 
     tombol.disabled = true;
+    tombol.innerHTML = "⏳ MEMERIKSA KODE BELAJAR...";
+    tampilPesan("Sedang memeriksa kode penilaian...", "loading");
 
-    tombol.innerHTML = "⏳ MEMERIKSA KODE...";
+    let selesai = false;
+    const script = document.createElement("script");
 
-    tampilPesan(
-        "Sedang memeriksa kode belajar...",
-        "loading"
-    );
+    function bersihkan() {
+        selesai = true;
 
-    try {
-
-        const response = await fetch(
-            `${API_URL}?kode=${encodeURIComponent(kode)}`
-        );
-
-        if(!response.ok) {
-            throw new Error("Server error");
+        if (script.parentNode) {
+            script.parentNode.removeChild(script);
         }
 
-        const data = await response.json();
+        if (window.kbCallback) {
+            delete window.kbCallback;
+        }
+    }
 
-        if(data.status) {
+    const batasWaktu = setTimeout(function() {
+        if (selesai) return;
+
+        bersihkan();
+
+        tampilPesan(
+            "Server terlalu lama merespons. Silakan coba kembali.",
+            "error"
+        );
+
+        tombol.disabled = false;
+        tombol.innerHTML = "🚀 MULAI BELAJAR";
+    }, 20000);
+
+    window.kbCallback = function(data) {
+        if (selesai) return;
+
+        clearTimeout(batasWaktu);
+        bersihkan();
+
+        if (data && data.status === true && data.url) {
 
             tampilPesan(
                 "✅ Kode benar! Selamat belajar...",
@@ -697,40 +703,48 @@ async function cekKode() {
 
             tombol.innerHTML = "🎉 BERHASIL!";
 
-            setTimeout(() => {
-
+            setTimeout(function() {
                 window.location.href = data.url;
-
             }, 1000);
 
         } else {
 
             tampilPesan(
-                "❌ Kode belajar tidak sesuai. Silakan periksa kembali.",
+                data && data.pesan
+                    ? data.pesan
+                    : "Kode penilaian tidak sesuai.",
                 "error"
             );
 
             tombol.disabled = false;
-
             tombol.innerHTML = "🚀 MULAI BELAJAR";
-
             kodeInput.focus();
         }
+    };
 
-    }
+    script.async = true;
 
-    catch(error) {
+    script.onerror = function() {
+        if (selesai) return;
+
+        clearTimeout(batasWaktu);
+        bersihkan();
 
         tampilPesan(
-            "⚠️ Server sedang sibuk atau terjadi kesalahan koneksi.",
+            "Gagal menghubungi server. Periksa koneksi internet atau URL Web App.",
             "error"
         );
 
         tombol.disabled = false;
-
         tombol.innerHTML = "🚀 MULAI BELAJAR";
-    }
+    };
 
+    script.src =
+        API_URL +
+        "?kode=" + encodeURIComponent(kode) +
+        "&t=" + Date.now();
+
+    document.head.appendChild(script);
 }
 
 
